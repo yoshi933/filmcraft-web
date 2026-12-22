@@ -19,9 +19,19 @@ jobs:
     steps:
       - name: Download and Extract
         run: |
-          mkdir -p public
-          curl -L -o filmcraft.zip "https://github.com/storytold/filmcraft/releases/download/v0.21.1/filmcraft-web-0.21.1.zip"
-          unzip filmcraft.zip -d public/
+          mkdir -p temp public
+          curl -fL -A "Mozilla/5.0" -o filmcraft.zip "（コピーしたURL）"
+          file filmcraft.zip
+          unzip -q filmcraft.zip -d temp/
+          
+          # 解凍後にサブフォルダが1つだけ作られた場合は中身をpublicへ移動
+          if [ $(ls -A temp | wc -l) -eq 1 ] && [ -d temp/* ]; then
+            mv temp/*/* public/
+          else
+            mv temp/* public/
+          fi
+          
+          ls -la public/
       - name: Setup Pages
         uses: actions/configure-pages@v4
       - name: Upload artifact
