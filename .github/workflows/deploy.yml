@@ -20,7 +20,7 @@ jobs:
       - name: Download and Extract
         run: |
           mkdir -p temp public
-          curl -fL -A "Mozilla/5.0" -o filmcraft.zip "https://github.com/storytold/filmcraft/releases/download/v0.21.1/filmcraft-web-0.21.1.zip"
+          curl -fL -A "Mozilla/5.0" -o filmcraft.zip "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-web-0.24.6.zip"
           file filmcraft.zip
           unzip -q filmcraft.zip -d temp/
           
